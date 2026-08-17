@@ -1,4 +1,5 @@
 import pygame
+from constants import PLAYER_RADIUS
 
 
 # Base class for game objects
@@ -23,4 +24,9 @@ class CircleShape(pygame.sprite.Sprite):
     def update(self, dt: float) -> None:
         # must override
         pass
+        
+    def collides_with(self, other) -> bool:
+        distance = self.position.distance_to(other.position)
+        
+        return distance <= PLAYER_RADIUS + other.radius
 
